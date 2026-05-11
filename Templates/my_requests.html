@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}My Requests - GreenCare{% endblock %}
+
+{% block content %}
+<div class="dashboard-wrapper">
+    <div class="internal-nav">
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}" class="nav-item">← Back to Dashboard</a>
+        </div>
+        <div class="user-actions">
+            <span class="user-name">👤 {{ session['user_nome'] }}</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="welcome-banner" style="margin-bottom: 20px;">
+            <h2>Full Request History</h2>
+            <p>Below is the complete list of all garden service requests submitted with phone number: {{ session['user_phone'] }}</p>
+        </div>
+
+        <div style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+            {% if forms %}
+            <table style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+                <thead>
+                    <tr style="border-bottom: 2px solid #2e7d32; text-align: left; color: #2e7d32;">
+                        <th style="padding: 12px;">Form ID</th>
+                        <th style="padding: 12px;">Garden Address</th>
+                        <th style="padding: 12px;">Start Date</th>
+                        <th style="padding: 12px;">Exp. Completion</th>
+                        <th style="padding: 12px;">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for foid, address, date_start, date_end in forms %}
+                    <tr style="border-bottom: 1px solid #eee; transition: background 0.3s;" onmouseover="this.style.backgroundColor='#f9f9f9'" onmouseout="this.style.backgroundColor='transparent'">
+                        <td style="padding: 15px; font-weight: bold;">#{{ foid }}</td>
+                        <td style="padding: 15px;">{{ address }}</td>
+                        <td style="padding: 15px;">{{ date_start }}</td>
+                        <td style="padding: 15px;">{{ date_end }}</td>
+                        <td style="padding: 15px;">
+                            <span style="background: #fff3cd; color: #856404; padding: 5px 10px; border-radius: 20px; font-size: 0.85em; font-weight: 500;">
+                                Processing
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div style="text-align: center; padding: 40px;">
+                <p style="color: #666; font-size: 1.1em;">You haven't made any requests yet.</p>
+                <a href="{{ url_for('new_request') }}" class="btn-submit" style="text-decoration: none; display: inline-block; margin-top: 15px;">Create Your First Request</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<script>
+    window.onload = function() {
+        var alerts = document.querySelectorAll('.alert');
+        alerts.forEach(function(alert) {
+            setTimeout(function() {
+                alert.style.opacity = "0";
+                setTimeout(function() { alert.style.display = "none"; }, 1000);
+            }, 5000); // In questa pagina li facciamo sparire più in fretta
+        });
+    };
+</script>
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-wrapper">
+    <div class="internal-nav">
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}" class="nav-item">Dashboard</a>
+            <button class="nav-item active">New Request</button>
+        </div>
+        <div class="user-actions">
+            <span class="user-name">👤 {{ session['user_phone'] }}</span>
+        </div>
+    </div>
+
+    <div class="container-form">
+        <div class="form-card">
+            <div class="foid-badge">Form ID: #{{ foid }}</div>
+            
+            <div class="form-header">
+                <h2>🍀 Garden Service Form</h2>
+                <p>Please provide the details for your garden maintenance request.</p>
+            </div>
+            
+            <form action="{{ url_for('new_request') }}" method="POST" id="requestForm">
+                <div class="form-group">
+                    <label>Contact Phone</label>
+                    <input type="text" value="{{ session['user_phone'] }}" disabled class="readonly-input">
+                </div>
+
+                <div class="form-group">
+                    <label for="garden_address">Garden Address</label>
+                    <input type="text" name="garden_address" id="garden_address" placeholder="Where is the garden located?" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="start_date">Proposed Start Date</label>
+                    <input type="date" name="start_date" id="start_date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="end_date">Expected Completion Date</label>
+                    <input type="date" name="end_date" id="end_date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="services">Select Services</label>
+                    <select name="services" id="services" multiple class="form-select" style="height: 100px; width: 100%; border-radius: 8px; padding: 5px;">
+                        {% for id, name in services %}
+                            <option value="{{ id }}">{{ name }}</option>
+                        {% endfor %}
+                    </select>
+                    <small>Hold Ctrl (Win) or Cmd (Mac) to select multiple services.</small>
+                </div>
+
+                <div class="form-footer">
+                    <button type="submit" class="btn-submit" id="submitBtn">Submit Request</button>
+                    <a href="{{ url_for('dashboard') }}" class="btn-cancel">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('requestForm').onsubmit = function() {
+        var btn = document.getElementById('submitBtn');
+        btn.innerHTML = "Processing...";
+        btn.disabled = true; // Disabilita il bottone dopo il click
+        btn.style.opacity = "0.7";
+        btn.style.cursor = "not-allowed";
+    };
+</script>
+
+<style>
+    /* Piccola aggiunta per rendere l'input disabilitato più leggibile */
+    .readonly-input {
+        background-color: #f0f0f0;
+        color: #666;
+        border: 1px solid #ccc;
+        cursor: not-allowed;
+    }
+    .form-select:focus {
+        border-color: #2ecc71;
+        outline: none;
+    }
+</style>
+{% endblock %}

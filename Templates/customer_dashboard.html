@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+{% block title %}Customer Dashboard - GreenCare{% endblock %}
+
+{% block content %}
+<div class="dashboard-wrapper">
+    <div class="internal-nav">
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}" class="nav-item active">Dashboard</a>
+            
+            <div class="dropdown">
+                <button class="dropbtn nav-item">Actions ▼</button>
+                <div class="dropdown-content">
+                    <a href="{{ url_for('new_request') }}">New Request</a>
+                    <a href="{{ url_for('my_requests') }}">My Requests</a> 
+                    <a href="{{ url_for('my_quotes') }}">My Quotes</a>
+                    <a href="{{ url_for('my_invoices') }}">My Invoices</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="user-actions">
+            <span class="user-name">👤 {{ session['user_nome'] }}</span>
+            <a href="{{ url_for('logout') }}" class="btn-logout-small">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div id="flash-container">
+              {% for category, message in messages %}
+                <div class="alert alert-{{ category }}" style="padding: 15px; margin-bottom: 20px; border-radius: 8px; color: #155724; background-color: #d4edda; border: 1px solid #c3e6cb;">
+                  {{ message }}
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        <div class="welcome-banner">
+            <h2>Welcome back, {{ session['user_nome'] }}!</h2>
+            <p>Manage your garden service requests and track progress.</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="icon">📁</span>
+                <span class="stat-label">TOTAL REQUESTS</span>
+                <h4 style="margin: 5px 0 0 0;">{{ forms|length }}</h4>
+            </div>
+            <div class="stat-card">
+                <span class="icon">📄</span>
+                <span class="stat-label">QUOTES RECEIVED</span>
+                <h4 id="quote-count" style="margin: 5px 0 0 0;">{{ total_quotes }}</h4>
+            </div>
+            <div class="stat-card">
+                <span class="icon">✅</span>
+                <span class="stat-label">COMPLETED JOBS</span>
+                {# Se hai passato 'total_invoices' da app.py puoi usarlo qui, altrimenti lasciamo un placeholder dinamico #}
+                <h4 style="margin: 5px 0 0 0;">{{ total_invoices if total_invoices else 'Check Invoices' }}</h4>
+            </div>
+        </div>
+
+        <h3 class="section-title">Your Recent Requests</h3>
+        
+        <div style="background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 30px;">
+            {% if forms %}
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="border-bottom: 2px solid #eee; text-align: left;">
+                        <th style="padding: 10px;">ID</th>
+                        <th style="padding: 10px;">Address</th>
+                        <th style="padding: 10px;">Date</th>
+                        <th style="padding: 10px;">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for foid, address, date in forms %}
+                    <tr style="border-bottom: 1px solid #eee;">
+                        <td style="padding: 10px;">#{{ foid }}</td>
+                        <td style="padding: 10px;">{{ address }}</td>
+                        <td style="padding: 10px;">{{ date }}</td>
+                        <td style="padding: 10px;">
+                            <span style="background: #fff3cd; color: #856404; padding: 4px 8px; border-radius: 4px; font-size: 0.8em;">
+                                In Progress
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p style="text-align: center; color: #666; padding: 20px;">No requests found. Start by creating a new one!</p>
+            {% endif %}
+        </div>
+
+        <h3 class="section-title">Quick Actions</h3>
+        
+        <div class="actions-grid">
+            <a href="{{ url_for('new_request') }}" class="action-card">
+                <span class="action-icon">➕</span>
+                <h4>New Request</h4>
+                <p>Submit a new service request</p>
+            </a>
+            <a href="{{ url_for('my_quotes') }}" class="action-card">
+                <span class="action-icon">🔍</span>
+                <h4>View Quotes</h4>
+                <p>Review quotes from our team</p>
+            </a>
+            <a href="{{ url_for('my_requests') }}" class="action-card">
+                <span class="action-icon">📋</span>
+                <h4>My Requests</h4>
+                <p>Track status of all requests</p>
+            </a>
+            <a href="{{ url_for('my_invoices') }}" class="action-card">
+                <span class="action-icon">💳</span>
+                <h4>My Invoices</h4>
+                <p>View and download your invoices</p>
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+    window.onload = function() {
+        // Gestione chiusura automatica Alert
+        var alerts = document.querySelectorAll('.alert');
+        alerts.forEach(function(alert) {
+            setTimeout(function() {
+                alert.style.transition = "opacity 1s ease";
+                alert.style.opacity = "0";
+                setTimeout(function() { alert.style.display = "none"; }, 1000);
+            }, 5000);
+        });
+
+        // Feedback visivo se è stata appena approvata una richiesta
+        const successMsg = document.querySelector('.alert-success');
+        if (successMsg) {
+            const quoteCountElem = document.getElementById('quote-count');
+            if (quoteCountElem) {
+                quoteCountElem.style.color = "#2ecc71";
+                quoteCountElem.style.transform = "scale(1.1)";
+                quoteCountElem.style.transition = "all 0.3s ease";
+            }
+        }
+    };
+</script>
+{% endblock %}

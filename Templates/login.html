@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Login Customer - GreenCare{% endblock %}
+
+{% block content %}
+<div class="login-page">
+    <div class="login-card">
+        <h2>Area Customer</h2>
+        <p>Inserisci i tuoi dati per accedere ai tuoi interventi</p>
+        
+        <form action="{{ url_for('login') }}" method="POST">
+            <div class="form-group">
+                <label>Nome</label>
+                <input type="text" name="nome" placeholder="Il tuo nome" required>
+            </div>
+            <div class="form-group">
+                <label>Cognome</label>
+                <input type="text" name="cognome" placeholder="Il tuo cognome" required>
+            </div>
+            <div class="form-group">
+                <label>Numero di Telefono</label>
+                <input type="tel" name="telefono" placeholder="Esempio: 3331234567" required>
+            </div>
+            <button type="submit" class="btn-login">Accedi ora</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

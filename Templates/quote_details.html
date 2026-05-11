@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Quote #{{ quote.id }} Details - GreenCare{% endblock %}
+
+{% block content %}
+<div class="dashboard-wrapper">
+    <div class="internal-nav">
+        <a href="{{ url_for('my_quotes') }}" class="nav-item">← Back to My Quotes</a>
+    </div>
+
+    <div class="container" style="max-width: 800px; margin-top: 30px;">
+        <div style="background: white; padding: 40px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1);">
+            
+            <div style="border-bottom: 2px solid #2e7d32; padding-bottom: 15px; margin-bottom: 25px; display: flex; justify-content: space-between; align-items: center;">
+                <h2 style="color: #2e7d32; margin: 0;">Service Quote #{{ quote.id }}</h2>
+                <span style="background: #d4edda; color: #155724; padding: 5px 15px; border-radius: 20px; font-weight: bold;">
+                    TOTAL: €{{ "%.2f"|format(quote.total_cost) }}
+                </span>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 30px;">
+                <div>
+                    <h4 style="color: #666; margin-bottom: 5px;">📍 Intervention Address</h4>
+                    <p style="font-weight: 500;">{{ quote.address }}</p>
+                </div>
+                <div>
+                    <h4 style="color: #666; margin-bottom: 5px;">📅 Scheduled Dates</h4>
+                    <p style="font-weight: 500;">From: {{ quote.start_date }}<br>To: {{ quote.end_date }}</p>
+                </div>
+                <div>
+                    <h4 style="color: #666; margin-bottom: 5px;">⏱️ Duration</h4>
+                    <p style="font-weight: 500;">{{ quote.days_needed }} Working Days</p>
+                </div>
+                <div>
+                    <h4 style="color: #666; margin-bottom: 5px;">🛠️ Required Inventory (Tools/Mach)</h4>
+                    <p style="font-weight: 600; color: #2e7d32; font-family: monospace;">
+                        {{ quote.tools }}
+                    </p>
+                </div>
+            </div>
+
+            <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; border-left: 5px solid #2e7d32;">
+                <h4 style="margin-top: 0; color: #2e7d32;">👤 Prepared By</h4>
+                <p style="margin: 5px 0;"><strong>Staff:</strong> {{ quote.preparer_name }} {{ quote.preparer_surname }}</p>
+                <p style="margin: 5px 0;"><strong>Phone:</strong> {{ quote.preparer_phone }}</p>
+            </div>
+
+            <div style="margin-top: 30px; text-align: center; display: flex; gap: 10px; justify-content: center;">
+                <button onclick="window.print()" style="background: #6c757d; color: white; border: none; padding: 12px 25px; border-radius: 8px; cursor: pointer;">Print PDF</button>
+                
+                {# Link di approvazione #}
+                <a href="{{ url_for('approve_quote', foid=quote.id) }}" 
+                   style="background: #2e7d32; color: white; text-decoration: none; padding: 12px 25px; border-radius: 8px; cursor: pointer; font-weight: bold; display: inline-block;">
+                   Approve Quote
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

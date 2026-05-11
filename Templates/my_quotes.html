@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}My Quotes - GreenCare{% endblock %}
+
+{% block content %}
+<div class="dashboard-wrapper">
+    <div class="internal-nav">
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}" class="nav-item">← Back to Dashboard</a>
+        </div>
+        <div class="user-actions">
+            <span class="user-name">👤 {{ session['user_nome'] }}</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="welcome-banner" style="margin-bottom: 20px;">
+            <h2>Your Service Quotes</h2>
+            <p>Review the estimated costs for your garden maintenance requests.</p>
+        </div>
+
+        <div style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+            {% if quotes %}
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="border-bottom: 2px solid #2e7d32; text-align: left; color: #2e7d32;">
+                        <th style="padding: 12px;">Request ID</th>
+                        <th style="padding: 12px;">Address</th>
+                        <th style="padding: 12px;">Date Received</th>
+                        <th style="padding: 12px;">Status</th>
+                        <th style="padding: 12px;">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for foid, address, date, status in quotes %}
+                    <tr style="border-bottom: 1px solid #eee;">
+                        <td style="padding: 15px; font-weight: bold;">#{{ foid }}</td>
+                        <td style="padding: 15px;">{{ address }}</td>
+                        <td style="padding: 15px;">{{ date }}</td>
+                        <td style="padding: 15px;">
+                            <span style="background: #d4edda; color: #155724; padding: 5px 10px; border-radius: 20px; font-size: 0.85em; font-weight: bold;">
+                                {{ status }}
+                            </span>
+                            {# Mostra la spunta se l'ID è presente tra quelli approvati #}
+                            {% if foid in approved_ids %}
+                                <span title="Approved" style="margin-left: 8px; font-size: 1.1em;">✅</span>
+                            {% endif %}
+                        </td>
+                        <td style="padding: 15px;">
+                            <a href="{{ url_for('view_quote', foid=foid) }}" 
+                               style="background: #2e7d32; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: 500; display: inline-block;">
+                                View Estimate
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div style="text-align: center; padding: 40px; color: #666;">
+                <p>No quotes available yet.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Supplier Login - GreenCare{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: center; align-items: center; min-height: 80vh; background: #f4f7f6;">
+    <div style="background: white; padding: 40px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 100%; max-width: 400px;">
+        <h2 style="text-align: center; color: #34495e; margin-bottom: 30px;">Supplier Portal</h2>
+        
+        <form method="POST">
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 8px; color: #7f8c8d;">VAT Number (Pre-filled from DB)</label>
+                <input type="text" name="vat_number" required 
+                       value="{{ example[0] if example else '' }}" 
+                       style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; background: #e8f0fe;">
+            </div>
+            
+            <div style="margin-bottom: 30px;">
+                <label style="display: block; margin-bottom: 8px; color: #7f8c8d;">Supplier Name</label>
+                <input type="text" name="name" required 
+                       value="{{ example[1] if example else '' }}"
+                       style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; background: #e8f0fe;">
+            </div>
+            
+            <button type="submit" style="width: 100%; padding: 12px; background: #34495e; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">
+                Login
+            </button>
+        </form>
+
+        <p style="font-size: 0.8em; color: #95a5a6; margin-top: 15px; text-align: center;">
+            * I dati sopra sono stati caricati automaticamente dal database per facilitare il test.
+        </p>
+    </div>
+</div>
+{% endblock %}

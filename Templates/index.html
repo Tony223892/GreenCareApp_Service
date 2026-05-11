@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Home - GreenCare Services{% endblock %}
+
+{% block content %}
+<div class="hero-slider">
+    <div class="slide-track">
+        <div class="slide"><img src="{{ url_for('static', filename='images/giardino1.jpg') }}" alt="Garden 1"></div>
+        <div class="slide"><img src="{{ url_for('static', filename='images/giardino2.jpg') }}" alt="Garden 2"></div>
+        <div class="slide"><img src="{{ url_for('static', filename='images/giardino3.jpg') }}" alt="Garden 3"></div>
+        <div class="slide"><img src="{{ url_for('static', filename='images/giardino4.jpg') }}" alt="Garden 4"></div>
+        <div class="slide"><img src="{{ url_for('static', filename='images/giardino5.jpg') }}" alt="Garden 5"></div>
+        
+        <div class="slide"><img src="{{ url_for('static', filename='images/giardino1.jpg') }}"></div>
+        <div class="slide"><img src="{{ url_for('static', filename='images/giardino2.jpg') }}"></div>
+        <div class="slide"><img src="{{ url_for('static', filename='images/giardino3.jpg') }}"></div>
+        <div class="slide"><img src="{{ url_for('static', filename='images/giardino4.jpg') }}"></div>
+        <div class="slide"><img src="{{ url_for('static', filename='images/giardino5.jpg') }}"></div>
+    </div>
+
+    <div class="hero-overlay">
+        <h2>Experts in Garden and Terrace Care</h2>
+        <p>Transforming your green spaces with passion and technology.</p>
+    </div>
+</div>
+
+<div class="container home-intro">
+    <div style="text-align: center; padding: 3em 0 1em 0;">
+        <h3>Professionalism at the Service of Nature</h3>
+        <p style="max-width: 700px; margin: 0 auto; color: #666;">
+            We specialize in high-end maintenance and landscaping. Select the dedicated portal to access our digital services.
+        </p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; padding: 2em 0 4em 0;">
+        
+        <div style="background: white; padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); text-align: center; border-top: 5px solid #2ecc71;">
+            <div style="font-size: 3em; margin-bottom: 20px;">👤</div>
+            <h4 style="margin-bottom: 15px; color: #2c3e50;">Customer Portal</h4>
+            <p style="color: #7f8c8d; margin-bottom: 25px;">Request interventions, view your quotes, and manage invoices for your green spaces.</p>
+            <a href="{{ url_for('login') }}" class="btn-primary" style="display: inline-block; padding: 12px 30px; background: #2ecc71; color: white; text-decoration: none; border-radius: 25px; font-weight: bold; transition: 0.3s;">Login as Customer</a>
+        </div>
+
+        <div style="background: white; padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); text-align: center; border-top: 5px solid #34495e;">
+            <div style="font-size: 3em; margin-bottom: 20px;">🏢</div>
+            <h4 style="margin-bottom: 15px; color: #2c3e50;">Supplier Portal</h4>
+            <p style="color: #7f8c8d; margin-bottom: 25px;">Manage the inventory provided to GreenCare, monitor machinery and price lists.</p>
+            <a href="{{ url_for('login_supplier') }}" class="btn-primary" style="display: inline-block; padding: 12px 30px; background: #34495e; color: white; text-decoration: none; border-radius: 25px; font-weight: bold; transition: 0.3s;">Login as Supplier</a>
+        </div>
+
+    </div>
+</div>
+
+<div style="background: #f9f9f9; padding: 3em 0; border-top: 1px solid #eee;">
+    <div class="container" style="display: flex; justify-content: space-around; text-align: center; flex-wrap: wrap; gap: 20px;">
+        <div>
+            <h2 style="color: #2ecc71; margin: 0; font-size: 2.5em;">{{ total_services }}+</h2>
+            <p style="color: #7f8c8d; margin: 0; font-weight: bold;">Active Services</p>
+        </div>
+        <div>
+            <h2 style="color: #2ecc71; margin: 0; font-size: 2.5em;">{{ total_customers }}+</h2>
+            <p style="color: #7f8c8d; margin: 0; font-weight: bold;">Happy Customers</p>
+        </div>
+        <div>
+            <h2 style="color: #2ecc71; margin: 0; font-size: 2.5em;">{{ total_invoices }}+</h2>
+            <p style="color: #7f8c8d; margin: 0; font-weight: bold;">Completed Works</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
